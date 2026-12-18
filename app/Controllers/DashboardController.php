@@ -13,7 +13,7 @@ final class DashboardController extends Controller
     {
         $user = Auth::user();
         if ($user) {
-            redirect('/dashboard');
+            redirect(Auth::landingPath());
         }
 
         $this->render('home', ['title' => 'Study with purpose']);

@@ -11,7 +11,7 @@ final class AuthController extends Controller
     public function login(): void
     {
         if (Auth::check()) {
-            redirect('/dashboard');
+            redirect(Auth::landingPath());
         }
 
         $this->render('auth/login', ['title' => 'Sign in']);
@@ -36,13 +36,13 @@ final class AuthController extends Controller
             'email' => $user['email'],
             'role' => $user['role'],
         ];
-        redirect('/dashboard');
+        redirect(Auth::landingPath());
     }
 
     public function register(): void
     {
         if (Auth::check()) {
-            redirect('/dashboard');
+            redirect(Auth::landingPath());
         }
 
         $this->render('auth/register', ['title' => 'Create account']);
@@ -74,7 +74,7 @@ final class AuthController extends Controller
 
         session_regenerate_id(true);
         $_SESSION['user'] = User::find($id);
-        redirect('/dashboard');
+        redirect(Auth::landingPath());
     }
 
     public function logout(): void

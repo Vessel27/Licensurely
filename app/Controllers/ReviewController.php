@@ -90,6 +90,8 @@ final class ReviewController extends Controller
             $correct = $selected === $question['correct_choice'];
             $score += $correct ? 1 : 0;
             $results[] = [
+                'question_id' => (int) $question['id'],
+                'question_source' => $question['question_source'],
                 'prompt' => $question['prompt'],
                 'choices' => [
                     'A' => $question['choice_a'],

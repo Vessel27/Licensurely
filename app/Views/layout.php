@@ -14,7 +14,7 @@
 <body>
 <nav class="navbar navbar-expand-lg app-nav">
     <div class="container">
-        <a class="navbar-brand brand" href="<?= e(url(\App\Core\Auth::check() ? '/dashboard' : '/')) ?>">
+        <a class="navbar-brand brand" href="<?= e(url(\App\Core\Auth::check() ? \App\Core\Auth::landingPath() : '/')) ?>">
             <span class="brand-mark">L</span>
             <span>Licensure<span class="brand-light">ly</span></span>
         </a>
@@ -26,7 +26,9 @@
                 <?php if (\App\Core\Auth::check()): ?>
                     <a class="nav-link" href="<?= e(url('/dashboard')) ?>">My learning</a>
                     <?php if ((\App\Core\Auth::user()['role'] ?? '') === 'admin'): ?>
-                        <a class="nav-link" href="<?= e(url('/admin')) ?>">Manage content</a>
+                        <a class="nav-link" href="<?= e(url('/admin')) ?>">Admin dashboard</a>
+                        <a class="nav-link" href="<?= e(url('/admin/content')) ?>">Manage content</a>
+                        <a class="nav-link" href="<?= e(url('/admin/progress')) ?>">Learner progress</a>
                     <?php endif; ?>
                     <span class="nav-user"><?= e(\App\Core\Auth::user()['name']) ?></span>
                     <form method="post" action="<?= e(url('/logout')) ?>" class="d-inline">

@@ -13,7 +13,10 @@ class Controller
             throw new \RuntimeException('View not found: ' . $view);
         }
 
-        require APP_ROOT . '/app/Views/layout.php';
+        $layoutFile = str_starts_with($view, 'admin/')
+            ? APP_ROOT . '/app/Views/admin/layout.php'
+            : APP_ROOT . '/app/Views/layout.php';
+        require $layoutFile;
     }
 
     protected function verifyCsrf(): void

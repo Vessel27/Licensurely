@@ -1,5 +1,8 @@
 <section class="dashboard-head admin-head">
-    <div class="container"><div class="section-kicker">ADMIN WORKSPACE</div><h1>Build the question bank.</h1><p class="section-lead">Add board programs, organize subjects by review category, and write original practice questions with explanations.</p></div>
+    <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div><div class="section-kicker">ADMIN WORKSPACE</div><h1>Build the question bank.</h1><p class="section-lead">Add board programs, organize subjects by review category, and write original practice questions with explanations.</p></div>
+        <a class="btn btn-primary mb-3" href="<?= e(url('/admin/progress')) ?>">View learner progress</a>
+    </div>
 </section>
 <section class="container admin-content">
     <div class="admin-grid">
