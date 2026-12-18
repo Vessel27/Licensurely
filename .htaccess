@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+ErrorDocument 403 /PRC%20Review/public/error.php?code=403
+ErrorDocument 404 /PRC%20Review/public/error.php?code=404
+ErrorDocument 500 /PRC%20Review/public/error.php?code=500
+RewriteRule ^(?:app|config|database)(?:/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule \.(?:md|sql)$ - [F,NC,L]
+RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L]
